@@ -1,12 +1,16 @@
 <template>
   <div class="page">
+    <LoaderApp :isLoader="isLoader" />
     <FormApp />
   </div>
 </template>
   <script setup>
 import { ref, reactive, computed } from "vue";
 import { useCounterStore } from "../stores/auth";
+import LoaderApp from "../components/LoaderApp.vue";
 import FormApp from "../components/FormApp.vue";
+
+const isLoader = ref(false);
 
 const store = useCounterStore();
 
