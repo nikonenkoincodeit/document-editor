@@ -1,0 +1,23 @@
+@import "./vars.scss";
+#app,
+.page {
+  min-height: 100vh;
+  height: 100%;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: $body-color;
+}
+
+.btn {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px 20px;
+  background: #00549f;
+  border-radius: 4px;
+  &:hover {
+    background: #00437d;
+  }
+}
