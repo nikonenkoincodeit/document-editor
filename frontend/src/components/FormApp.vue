@@ -6,7 +6,7 @@
         <input
           type="text"
           id="login"
-          v-model="email"
+          v-model.trim="login"
           required
           placeholder="Enter your login"
           class="input"
@@ -18,7 +18,7 @@
         <input
           type="password"
           id="password"
-          v-model="password"
+          v-model.trim="password"
           required
           placeholder="Enter your password"
           class="input"
@@ -27,33 +27,51 @@
 
       <button type="submit" class="btn">Submit</button>
     </form>
+    <ModalApp
+      :isOpen="isModalOpened"
+      @modal-close="closeModal"
+      name="first-modal"
+    >
+      <template #content
+        ><h2 class="modal-title">{{ modalText }}</h2></template
+      >
+    </ModalApp>
   </div>
 </template>
   
-  <script>
-import { ref } from "vue";
+<script setup>
+import { ref, onUnmounted } from "vue";
+import ModalApp from "../components/ModalApp.vue";
+import { useAuthStore } from "../stores/auth";
+import { TEXT_INCORRECT_DATA_WATER } from "../constants";
+const store = useAuthStore();
 
-export default {
-  name: "LoginForm",
-  setup() {
-    const email = ref("");
-    const password = ref("");
+const isModalOpened = ref(false);
+const modalText = ref("");
 
-    const handleSubmit = () => {
-      // Обработка отправки формы
-      console.log("Email:", email.value);
-      console.log("Password:", password.value);
-
-      // Здесь можно добавить логику отправки данных на сервер или валидацию
-    };
-
-    return {
-      email,
-      password,
-      handleSubmit,
-    };
-  },
+const openModal = () => {
+  isModalOpened.value = true;
 };
+const closeModal = () => {
+  isModalOpened.value = false;
+};
+
+const password = ref("");
+const login = ref("");
+
+const handleSubmit = async () => {
+  store.updateUserData("password", password.value.toLowerCase());
+  store.updateUserData("login", login.value.toLowerCase());
+
+  if (store.isLogin) return;
+  modalText.value = TEXT_INCORRECT_DATA_WATER;
+  isModalOpened.value = !store.isLogin;
+};
+
+onUnmounted(() => {
+  password.value = "";
+  login.value = "";
+});
 </script>
   
   <style scoped lang="scss">
@@ -97,6 +115,10 @@ export default {
 .btn {
   display: block;
   margin: 0 auto;
+}
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
 }
 </style>
   

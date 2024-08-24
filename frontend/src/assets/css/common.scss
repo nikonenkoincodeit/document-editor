@@ -10,6 +10,25 @@ body {
   background: $body-color;
 }
 
+.wrapper {
+  opacity: 0;
+  pointer-events: none;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease-in-out;
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
 .btn {
   color: #fff;
   font-weight: 700;

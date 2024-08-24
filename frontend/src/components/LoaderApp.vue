@@ -1,5 +1,5 @@
 <template>
-  <div class="w-loader" :class="{ open: isLoader }">
+  <div class="wrapper" :class="{ open: isLoader }">
     <span class="loader"></span>
   </div>
 </template>
@@ -12,24 +12,6 @@ defineProps({
 });
 </script>
 <style scoped lang="scss">
-.w-loader {
-  opacity: 0;
-  pointer-events: none;
-  width: 100vw;
-  height: 100vh;
-  position: fixed;
-  left: 0;
-  top: 0;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: opacity 0.5s ease-in-out;
-  &.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-}
 .loader {
   color: #ffffff;
   font-size: 45px;
