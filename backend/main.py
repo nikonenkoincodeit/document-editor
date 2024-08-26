@@ -37,7 +37,8 @@ def get_all_files():
     data_dir = os.path.join(os.getcwd(), '../pdf_files')
     try:
         files = os.listdir(data_dir)
-        return jsonify({"files": files})
+        file_objects = [{"id": idx + 1, "filename": file} for idx, file in enumerate(files)]
+        return jsonify({"files": file_objects})
     except FileNotFoundError:
         return jsonify({"error": "Directory not found"}), 404
 

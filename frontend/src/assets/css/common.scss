@@ -10,6 +10,13 @@ body {
   background: $body-color;
 }
 
+.container {
+  width: 100%;
+  padding: 0 15px;
+  max-width: 1600px;
+  margin: auto;
+}
+
 .wrapper {
   opacity: 0;
   pointer-events: none;
