@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <section>
     <div class="container">
       <h1 class="page-title">Title title title</h1>
       <div class="gallery">
@@ -19,21 +19,33 @@
         </div>
       </div>
       <div class="page-footer">
-        <button class="btn">prev page</button>
-        <button class="btn">Text</button>
+        <PrevPage />
+        <button
+          class="btn"
+          :disabled="!store.idSelectedDocument"
+          @click="nextPage"
+        >
+          Text
+        </button>
       </div>
     </div>
-  </main>
+  </section>
 </template>
 <script setup>
 import { useDocsStore } from "../stores/docs";
+import { useRouter } from "vue-router";
+import PrevPage from "../components/PrevPageApp.vue";
 import icon from "../assets/icons/pdf-icon.svg";
 
 const store = useDocsStore();
-console.log(store.listDocs);
+const router = useRouter();
 
 const onClick = (id) => {
   store.selectDocument(id);
+};
+
+const nextPage = () => {
+  router.push("/pdf");
 };
 </script>
 <style scoped lang="scss">
@@ -53,6 +65,7 @@ const onClick = (id) => {
   grid-template-rows: 90px auto 70px;
 }
 .gallery {
+  padding: 5px 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 15px;
@@ -63,6 +76,7 @@ const onClick = (id) => {
   padding-top: 15px;
   &.active {
     background: #00559f7d;
+    outline: 3px solid $main-bg-color;
   }
 }
 

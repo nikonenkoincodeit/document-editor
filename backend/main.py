@@ -34,7 +34,7 @@ def get_json_for_pdf():
 
 @app.route('/api/files', methods=['GET'])
 def get_all_files():
-    data_dir = os.path.join(os.getcwd(), '../pdf_files')
+    data_dir = os.path.join(os.getcwd(), '../frontend/public/pdf_files')
     try:
         files = os.listdir(data_dir)
         file_objects = [{"id": idx + 1, "filename": file} for idx, file in enumerate(files)]

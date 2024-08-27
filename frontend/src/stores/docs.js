@@ -8,6 +8,9 @@ export const useDocsStore = defineStore("docs", () => {
 
   const listDocs = computed(() => list.value);
   const idSelectedDocument = computed(() => docId.value);
+  const selectedDocument = computed(() =>
+    list.value?.find(({ id }) => id === docId.value)
+  );
 
   const selectDocument = (id) => {
     if (docId.value === id) docId.value = null;
@@ -21,5 +24,11 @@ export const useDocsStore = defineStore("docs", () => {
     });
   };
 
-  return { listDocs, idSelectedDocument, getListDocs, selectDocument };
+  return {
+    listDocs,
+    idSelectedDocument,
+    selectedDocument,
+    getListDocs,
+    selectDocument,
+  };
 });

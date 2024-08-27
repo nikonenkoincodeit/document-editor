@@ -46,4 +46,9 @@ body {
   &:hover {
     background: #00437d;
   }
+  &:disabled {
+    background: #00559f82;
+    pointer-events: all;
+    cursor: not-allowed;
+  }
 }
