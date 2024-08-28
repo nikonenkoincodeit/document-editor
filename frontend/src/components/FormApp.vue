@@ -44,6 +44,9 @@ import { ref, onUnmounted } from "vue";
 import ModalApp from "../components/ModalApp.vue";
 import { useAuthStore } from "../stores/auth";
 import { TEXT_INCORRECT_DATA_WATER } from "../constants";
+
+const emit = defineEmits(["goToNextPage"]);
+
 const store = useAuthStore();
 
 const isModalOpened = ref(false);
@@ -59,19 +62,23 @@ const closeModal = () => {
 const password = ref("");
 const login = ref("");
 
-const handleSubmit = async () => {
+const clearForm = () => {
+  login.value = "";
+  password.value = "";
+};
+
+const handleSubmit = () => {
   store.updateUserData("password", password.value.toLowerCase());
   store.updateUserData("login", login.value.toLowerCase());
 
-  if (store.isLogin) return;
+  if (store.isLogin) return emit("goToNextPage");
+
   modalText.value = TEXT_INCORRECT_DATA_WATER;
   isModalOpened.value = !store.isLogin;
+  clearForm();
 };
 
-onUnmounted(() => {
-  password.value = "";
-  login.value = "";
-});
+onUnmounted(() => clearForm());
 </script>
   
   <style scoped lang="scss">

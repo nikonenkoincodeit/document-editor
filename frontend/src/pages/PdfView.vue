@@ -1,25 +1,25 @@
 <template>
   <section>
     <div class="container">
-      <div class="read-doc">
-        <PdfApp :pdf="store.selectedDocument?.filename" />
-      </div>
-      <div class="select-options"></div>
+      <PdfApp :pdf="filename" />
+      <ListOfPosAndGroupsApp :filename="filename" />
     </div>
   </section>
 </template>
   <script setup>
-import { useDocsStore } from "../stores/docs";
+import { computed } from "vue";
 import { useRouter } from "vue-router";
+import { useDocsStore } from "../stores/docs";
+import ListOfPosAndGroupsApp from "../components/ListOfPosAndGroupsApp.vue";
 import PrevPage from "../components/PrevPageApp.vue";
 import PdfApp from "../components/PdfApp.vue";
 
 const store = useDocsStore();
 const router = useRouter();
 
-console.log(store.selectedDocument?.filename);
+const filename = computed(() => store.selectedDocument?.filename);
 </script>
-  <style scoped>
+  <style scoped lang="scss">
 .container {
   height: 100vh;
   display: grid;

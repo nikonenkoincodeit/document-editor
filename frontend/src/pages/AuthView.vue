@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <LoaderApp :isLoader="isLoader" />
-    <FormApp />
+    <FormApp @goToNextPage="goToNextPage" />
     <ModalApp
       :isOpen="isModalOpened"
       @modal-close="closeModal"
@@ -55,10 +55,10 @@ const goToNextPage = async () => {
   }
 };
 
-watch(
-  () => store.isLogin,
-  (val) => val && goToNextPage()
-);
+// watch(
+//   () => store.isLogin,
+//   (val) => val && goToNextPage()
+// );
 </script>
   <style scoped>
 .page {

@@ -91,10 +91,4 @@ const nextPage = () => {
   font-weight: 600;
   padding: 15px 0;
 }
-
-.page-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 0;
-}
 </style>
