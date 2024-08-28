@@ -2,7 +2,10 @@
   <section>
     <div class="container">
       <PdfApp :pdf="filename" />
-      <ListOfPosAndGroupsApp :filename="filename" />
+      <ListOfPosAndGroupsApp
+        :filename="filename"
+        :positionsMatched="positionsMatched"
+      />
     </div>
   </section>
 </template>
@@ -18,6 +21,7 @@ const store = useDocsStore();
 const router = useRouter();
 
 const filename = computed(() => store.selectedDocument?.filename);
+const positionsMatched = computed(() => store.docData?.Positions_Matched || {});
 </script>
   <style scoped lang="scss">
 .container {

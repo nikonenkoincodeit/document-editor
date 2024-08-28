@@ -44,8 +44,14 @@ const onClick = (id) => {
   store.selectDocument(id);
 };
 
-const nextPage = () => {
-  router.push("/pdf");
+const nextPage = async () => {
+  try {
+    const filename = store.selectedDocument?.filename;
+    await store.setFileData(filename);
+    router.push("/pdf");
+  } catch (error) {
+    console.log("error ", error);
+  }
 };
 </script>
 <style scoped lang="scss">

@@ -6,7 +6,12 @@
     </div>
     <div class="main-box">
       <div class="list-groups">
-        <div v-for="i in 30" :key="i">Hello {{ i }}</div>
+        <PosAndGroupsApp
+          v-for="position of positions"
+          :key="position"
+          :position="position"
+          :value="positionsMatched[position]"
+        />
       </div>
     </div>
     <div class="page-footer">
@@ -16,14 +21,21 @@
   </div>
 </template>
 <script setup>
+import { computed } from "vue";
+import PosAndGroupsApp from "../components/PosAndGroupsApp.vue";
 import PrevPage from "../components/PrevPageApp.vue";
 
-defineProps({
+const props = defineProps({
   filename: {
     type: String,
     default: "",
   },
+  positionsMatched: {
+    type: Object,
+  },
 });
+
+const positions = computed(() => Object.keys(props?.positionsMatched));
 
 const nextPage = () => {};
 </script>
@@ -47,11 +59,8 @@ const nextPage = () => {};
 }
 
 .main-box {
-  border: 1px solid red;
   overflow: auto;
   flex-grow: 2;
   padding: 10px;
-}
-.footer-box {
 }
 </style>
