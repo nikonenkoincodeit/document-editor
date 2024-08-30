@@ -29,16 +29,34 @@
         </button>
       </div>
     </div>
+    <ModalApp
+      :isOpen="isModalOpened"
+      @modal-close="closeModal"
+      name="first-modal"
+    >
+      <template #content
+        ><h2 class="modal-error-text">{{ AJAX_ERROR_TEXT }}</h2></template
+      >
+    </ModalApp>
   </section>
 </template>
 <script setup>
+import { ref } from "vue";
 import { useDocsStore } from "../stores/docs";
 import { useRouter } from "vue-router";
 import PrevPage from "../components/PrevPageApp.vue";
+import ModalApp from "../components/ModalApp.vue";
 import icon from "../assets/icons/pdf-icon.svg";
+import { AJAX_ERROR_TEXT } from "../constants";
 
 const store = useDocsStore();
 const router = useRouter();
+
+const isModalOpened = ref(false);
+
+const closeModal = () => {
+  isModalOpened.value = false;
+};
 
 const onClick = (id) => {
   store.selectDocument(id);
@@ -50,7 +68,7 @@ const nextPage = async () => {
     await store.setFileData(filename);
     router.push("/pdf");
   } catch (error) {
-    console.log("error ", error);
+    isModalOpened.value = true;
   }
 };
 </script>

@@ -15,6 +15,7 @@
         v-for="group of groups"
         :key="group"
         @click="onClick(group)"
+        :class="[getClass(group) ? 'active' : '']"
       >
         <p>Gruppe: {{ group }}</p>
         <p class="block-list-item-text">Lorem ipsum dolor sit amet.</p>
@@ -47,6 +48,12 @@ const onClick = (group) => {
   store.setPosition({ group, position: props.position });
   router.push("/table");
 };
+
+const getClass = (group) => {
+  return Object.values(props?.value?.Groups_Matched[group].Edited).some(
+    (el) => el
+  );
+};
 </script>
 <style scoped lang="scss">
 .block + .block {
@@ -75,6 +82,9 @@ const onClick = (group) => {
   cursor: pointer;
   padding: 10px;
   border-bottom: 2px solid rgb(140, 140, 140);
+  &.active {
+    background: #235d97;
+  }
 }
 .block-list-item-text {
   text-decoration: underline;

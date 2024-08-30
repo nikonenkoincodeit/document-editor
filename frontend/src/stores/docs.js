@@ -6,7 +6,7 @@ export const useDocsStore = defineStore("docs", () => {
   const list = ref([]);
   const fileData = ref(null);
   const docId = ref(null);
-  const position = ref({});
+  const position = ref(null);
 
   const listDocs = computed(() => list.value);
   const selectedPosition = computed(() => position.value);
@@ -15,6 +15,53 @@ export const useDocsStore = defineStore("docs", () => {
   const selectedDocument = computed(() =>
     list.value?.find(({ id }) => id === docId.value)
   );
+
+  function updateValue(value) {
+    if (value === true) return "Ja";
+    if (value === false) return "Nein";
+    return "NA";
+  }
+
+  const tableData = computed(() => {
+    if (!position.value || !fileData.value) return;
+    const { group, position: p } = position.value;
+
+    const data =
+      fileData.value["Positions_Matched"][p]["Groups_Matched"][group];
+
+    const items = {};
+
+    const keys = Object.keys(data)
+      .filter((key) => key.endsWith("_Matched"))
+      .map((matchedKey) => matchedKey.replace("_Matched", ""))
+      .toSorted((a, b) => a.localeCompare(b));
+
+    for (const id in data.Gruppe) {
+      items[id] = {};
+
+      keys.forEach((key) => {
+        items[id][key] = {
+          top: data[key][id],
+          bottom: updateValue(data[key][id]),
+        };
+      });
+
+      items[id].Similarity = {
+        top: "",
+        bottom: data.Ähnlichkeit[id] * 100 + "%",
+      };
+      items[id].Edited = { value: data.Edited[id] };
+      items[id].Artikel = { top: id, bottom: "" };
+    }
+
+    return { head: ["Artikel", ...keys, "Similarity"], body: items };
+  });
+
+  const updateTableData = ({ group, position, edited } = {}) => {
+    const data =
+      fileData.value["Positions_Matched"][position]["Groups_Matched"][group];
+    data.Edited = edited;
+  };
 
   const selectDocument = (id) => {
     if (docId.value === id) docId.value = null;
@@ -43,6 +90,7 @@ export const useDocsStore = defineStore("docs", () => {
   return {
     docData,
     listDocs,
+    tableData,
     selectedPosition,
     idSelectedDocument,
     selectedDocument,
@@ -50,5 +98,6 @@ export const useDocsStore = defineStore("docs", () => {
     setFileData,
     setPosition,
     selectDocument,
+    updateTableData,
   };
 });

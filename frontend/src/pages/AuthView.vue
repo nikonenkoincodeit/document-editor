@@ -50,15 +50,9 @@ const goToNextPage = async () => {
     await storeDocs.getListDocs();
     router.push("/docs");
   } catch (e) {
-    console.log("e ", e);
     isModalOpened.value = true;
   }
 };
-
-// watch(
-//   () => store.isLogin,
-//   (val) => val && goToNextPage()
-// );
 </script>
   <style scoped>
 .page {

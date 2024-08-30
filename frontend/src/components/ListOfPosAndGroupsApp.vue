@@ -41,11 +41,6 @@ const nextPage = () => {};
 </script>
 <style scoped lang="scss">
 @import "../assets/css/vars.scss";
-.box {
-  display: flex;
-  flex-direction: column;
-  max-height: 100vh;
-}
 .header-box {
   text-align: center;
   color: #fff;

@@ -1,7 +1,81 @@
 <template>
-  <h1>table</h1>
+  <section>
+    <div class="container">
+      <PdfApp :pdf="filename" />
+      <div class="right-col box">
+        <div class="box-header">
+          <p class="box-header-title">Pos. {{ positionData?.position }}</p>
+          <p class="box-header-title">Titelzeile</p>
+          <p class="box-header-title">Gruppe: {{ positionData?.group }}</p>
+          <p class="box-header-title">Gruppenname</p>
+        </div>
+        <div class="box-table">
+          <TableApp
+            :tableData="tableData"
+            :edited="edited"
+            @updateValue="updateValue"
+          />
+          {{ edited }}
+        </div>
+        <div class="page-footer">
+          <PrevPage />
+          <button class="btn" @click="saveDataLocally">Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
-    <script setup>
+  <script setup>
+import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import { useDocsStore } from "../stores/docs";
+
+import PrevPage from "../components/PrevPageApp.vue";
+import TableApp from "../components/TableApp.vue";
+import PdfApp from "../components/PdfApp.vue";
+
+const store = useDocsStore();
+const router = useRouter();
+
+const filename = computed(() => store.selectedDocument?.filename);
+const positionData = computed(() => store.selectedPosition);
+const tableData = computed(() => store.tableData);
+
+const { position, group } = positionData.value;
+const edited = ref({
+  ...store.docData.Positions_Matched[position].Groups_Matched[group].Edited,
+});
+
+const updateValue = (artikel) => {
+  edited.value[artikel] = !edited.value[artikel];
+};
+
+const saveDataLocally = () => {
+  store.updateTableData({ group, position, edited: edited.value });
+};
 </script>
-    <style scoped>
+  <style scoped lang="scss">
+@import "../assets/css/vars.scss";
+.container {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.box-header {
+  gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  font-size: 25px;
+  color: #fff;
+}
+.box-header-title {
+  background: $main-bg-color;
+  text-align: center;
+  font-weight: 600;
+  padding: 15px;
+}
+.box-table {
+  flex-grow: 2;
+  overflow: auto;
+}
 </style>
