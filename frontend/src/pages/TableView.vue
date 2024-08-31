@@ -15,7 +15,6 @@
             :edited="edited"
             @updateValue="updateValue"
           />
-          {{ edited }}
         </div>
         <div class="page-footer">
           <PrevPage />
