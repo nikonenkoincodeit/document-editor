@@ -57,6 +57,63 @@ export const useDocsStore = defineStore("docs", () => {
     return { head: ["Artikel", ...keys, "Similarity"], body: items };
   });
 
+  const filterEditedGroups = computed(() => {
+    const result = {};
+    const data = fileData.value?.Positions_Matched;
+
+    for (const positionKey in data) {
+      const groupsMatched = data[positionKey].Groups_Matched;
+      const matchedItems = [];
+
+      for (const groupKey in groupsMatched) {
+        const group = groupsMatched[groupKey];
+        const edited = group.Edited;
+
+        for (const artikelKey in edited) {
+          if (edited[artikelKey]) {
+            matchedItems.push({
+              id: Date.now(),
+              Gruppe: parseInt(groupKey),
+              Artikel: parseInt(artikelKey),
+              Kurztext: group.Kurztext[artikelKey],
+            });
+          }
+        }
+      }
+
+      if (matchedItems.length > 0) {
+        result[positionKey] = matchedItems;
+      }
+    }
+
+    return result;
+    // const result = {};
+
+    // const data = fileData.value?.Positions_Matched;
+    // console.log("data 123", data);
+    // for (const topKey in data) {
+    //   const groupsMatched = data[topKey].Groups_Matched;
+    //   let topLevelAdded = false;
+
+    //   for (const groupKey in groupsMatched) {
+    //     const group = groupsMatched[groupKey];
+    //     const edited = group.Edited;
+
+    //     const hasEdited = Object.values(edited).includes(true);
+
+    //     if (hasEdited) {
+    //       if (!topLevelAdded) {
+    //         result[topKey] = { Groups_Matched: {} };
+    //         topLevelAdded = true;
+    //       }
+    //       result[topKey].Groups_Matched[groupKey] = group;
+    //     }
+    //   }
+    // }
+    // console.log("result ", result);
+    // return result;
+  });
+
   const updateTableData = ({ group, position, edited } = {}) => {
     const data =
       fileData.value["Positions_Matched"][position]["Groups_Matched"][group];
@@ -77,7 +134,6 @@ export const useDocsStore = defineStore("docs", () => {
 
   const setFileData = (filename = "") => {
     return getFileData(filename).then((data) => {
-      console.log("data ", data);
       fileData.value = data;
       return data;
     });
@@ -91,9 +147,10 @@ export const useDocsStore = defineStore("docs", () => {
     docData,
     listDocs,
     tableData,
-    selectedPosition,
-    idSelectedDocument,
     selectedDocument,
+    selectedPosition,
+    filterEditedGroups,
+    idSelectedDocument,
     getListDocs,
     setFileData,
     setPosition,

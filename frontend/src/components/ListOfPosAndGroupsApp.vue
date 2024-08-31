@@ -6,38 +6,36 @@
     </div>
     <div class="main-box">
       <div class="list-groups">
-        <PosAndGroupsApp
-          v-for="position of positions"
-          :key="position"
-          :position="position"
-          :value="positionsMatched[position]"
-        />
+        <slot name="list"></slot>
       </div>
     </div>
-    <div class="page-footer">
+    <slot name="footer"></slot>
+    <!-- <div class="page-footer">
       <PrevPage />
       <button class="btn" @click="nextPage">Text</button>
-    </div>
+    </div> -->
   </div>
 </template>
 <script setup>
-import { computed } from "vue";
+// import { computed } from "vue";
+// import { useRouter } from "vue-router";
 import PosAndGroupsApp from "../components/PosAndGroupsApp.vue";
-import PrevPage from "../components/PrevPageApp.vue";
+// import PrevPage from "../components/PrevPageApp.vue";
+
+// const router = useRouter();
 
 const props = defineProps({
   filename: {
     type: String,
     default: "",
   },
-  positionsMatched: {
-    type: Object,
-  },
 });
 
-const positions = computed(() => Object.keys(props?.positionsMatched));
+// const emit = defineEmits(["callback"]);
 
-const nextPage = () => {};
+// const nextPage = () => {
+//   emit('callback')
+// };
 </script>
 <style scoped lang="scss">
 @import "../assets/css/vars.scss";

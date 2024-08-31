@@ -52,6 +52,7 @@ const updateValue = (artikel) => {
 
 const saveDataLocally = () => {
   store.updateTableData({ group, position, edited: edited.value });
+  router.push("/pdf");
 };
 </script>
   <style scoped lang="scss">
