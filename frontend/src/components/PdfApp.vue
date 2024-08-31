@@ -4,7 +4,6 @@
     :page-number="1"
     :pdf="`../../public/pdf_files/${pdf}`"
     :config="config"
-    @pages-rendered="pagesRendered"
   >
   </vue-pdf-app>
 </template>
@@ -28,7 +27,7 @@ const config = ref({
     toolbarViewerMiddle: false,
   },
 });
-
+//@pages-rendered="pagesRendered"
 // const pagesRendered = (pdfApp) => {
 //   //PDFFindBar
 //   console.log("pdfApp ", pdfApp);

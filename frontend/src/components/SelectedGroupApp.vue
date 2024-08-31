@@ -9,17 +9,13 @@
       </div>
     </div>
     <ul class="block-list">
-      <li
-        class="block-list-item"
-        v-for="item of values"
-        :key="item.id"
-        @click="onClick(item)"
-      >
+      <li class="block-list-item" v-for="item of values" :key="item.id">
         <label>
           <input
             type="checkbox"
-            v-model="selectedOptions"
-            :value="item.Artikel"
+            @change="onChange"
+            :value="item.id"
+            :checked="articles.includes(item.id)"
           />
           <span class="custom-checkbox"></span>
         </label>
@@ -29,7 +25,6 @@
         <p></p>
       </li>
     </ul>
-    {{ selectedOptions }}
   </div>
 </template>
   <script setup>
@@ -38,6 +33,8 @@ import { useRouter } from "vue-router";
 import { useDocsStore } from "../stores/docs";
 import icon from "../assets/icons/arrow.svg";
 
+const emit = defineEmits(["updateArray"]);
+
 const props = defineProps({
   position: {
     type: String,
@@ -45,14 +42,19 @@ const props = defineProps({
   values: {
     type: Object,
   },
+  articles: {
+    type: Array,
+  },
 });
 
 const store = useDocsStore();
 const router = useRouter();
 
-const selectedOptions = ref([]);
+// const selectedOptions = computed(()=> props.);
 
-const onClick = (group) => {
+const onChange = (event) => {
+  emit("updateArray", event.target.value);
+  // console.log("group ", group);
   // store.setPosition({ group, position: props.position });
   // router.push("/table");
 };

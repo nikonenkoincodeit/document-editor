@@ -6,7 +6,7 @@
       </tr>
     </thead>
     <tbody class="tbody">
-      <template v-for="(value, index) in tableData?.body" :key="index">
+      <template v-for="[id, value] in sortBySimilarityBottom" :key="id">
         <tr
           @click="onClick(value.Artikel.top)"
           :class="[edited[value.Artikel.top] ? 'active' : '']"
@@ -20,7 +20,11 @@
           :class="[edited[value.Artikel.top] ? 'active' : '']"
         >
           <td v-for="key of tableData?.head" :key="key">
-            {{ value[key]?.bottom }}
+            {{
+              key === "Similarity"
+                ? value[key]?.bottom + "%"
+                : value[key]?.bottom
+            }}
           </td>
         </tr>
       </template>
@@ -28,7 +32,8 @@
   </table>
 </template>
 <script setup>
-defineProps({
+import { computed } from "vue";
+const props = defineProps({
   tableData: {
     type: Object,
     required: true,
@@ -44,6 +49,15 @@ const emit = defineEmits(["updateValue"]);
 const onClick = (id) => {
   emit("updateValue", id);
 };
+
+const sortBySimilarityBottom = computed(() => {
+  const entries = Object.entries(props.tableData?.body);
+  const result = entries.toSorted(
+    (a, b) => b[1].Similarity.bottom - a[1].Similarity.bottom
+  );
+
+  return result;
+});
 </script>
 <style scoped lang="scss">
 @import "../assets/css/vars.scss";

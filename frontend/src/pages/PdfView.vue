@@ -1,7 +1,7 @@
 <template>
   <section>
     <div class="container">
-      <PdfApp :pdf="filename" />
+      <PdfApp :pdf="filename" v-show="filename" />
       <ListOfPosAndGroupsApp :filename="filename" @callback="nextPage">
         <template #list>
           <PosAndGroupsApp

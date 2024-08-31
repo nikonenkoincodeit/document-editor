@@ -48,7 +48,7 @@ export const useDocsStore = defineStore("docs", () => {
 
       items[id].Similarity = {
         top: "",
-        bottom: data.Ähnlichkeit[id] * 100 + "%",
+        bottom: data.Ähnlichkeit[id] * 100,
       };
       items[id].Edited = { value: data.Edited[id] };
       items[id].Artikel = { top: id, bottom: "" };
@@ -72,7 +72,7 @@ export const useDocsStore = defineStore("docs", () => {
         for (const artikelKey in edited) {
           if (edited[artikelKey]) {
             matchedItems.push({
-              id: Date.now(),
+              id: `${positionKey}-${groupKey}-${artikelKey}`,
               Gruppe: parseInt(groupKey),
               Artikel: parseInt(artikelKey),
               Kurztext: group.Kurztext[artikelKey],
@@ -87,32 +87,16 @@ export const useDocsStore = defineStore("docs", () => {
     }
 
     return result;
-    // const result = {};
-
-    // const data = fileData.value?.Positions_Matched;
-    // console.log("data 123", data);
-    // for (const topKey in data) {
-    //   const groupsMatched = data[topKey].Groups_Matched;
-    //   let topLevelAdded = false;
-
-    //   for (const groupKey in groupsMatched) {
-    //     const group = groupsMatched[groupKey];
-    //     const edited = group.Edited;
-
-    //     const hasEdited = Object.values(edited).includes(true);
-
-    //     if (hasEdited) {
-    //       if (!topLevelAdded) {
-    //         result[topKey] = { Groups_Matched: {} };
-    //         topLevelAdded = true;
-    //       }
-    //       result[topKey].Groups_Matched[groupKey] = group;
-    //     }
-    //   }
-    // }
-    // console.log("result ", result);
-    // return result;
   });
+
+  const deleteArticleData = (articles = []) => {
+    articles.forEach((el) => {
+      const [position, group, article] = el.split("-");
+      fileData.value["Positions_Matched"][position]["Groups_Matched"][
+        group
+      ].Edited[article] = false;
+    });
+  };
 
   const updateTableData = ({ group, position, edited } = {}) => {
     const data =
@@ -156,5 +140,6 @@ export const useDocsStore = defineStore("docs", () => {
     setPosition,
     selectDocument,
     updateTableData,
+    deleteArticleData,
   };
 });
