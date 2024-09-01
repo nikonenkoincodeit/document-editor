@@ -18,7 +18,7 @@
         </div>
         <div class="page-footer">
           <PrevPage />
-          <button class="btn" @click="saveDataLocally">Save</button>
+          <button class="btn" @click="saveDataLocally">Auswahl übernehmen</button>
         </div>
       </div>
     </div>

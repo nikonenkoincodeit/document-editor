@@ -16,11 +16,11 @@
         <template #footer>
           <div>
             <button class="btn btn-delete" @click="removeArticle">
-              Delete
+              Auswahl löschen
             </button>
             <div class="page-footer">
               <PrevPage />
-              <button class="btn" @click="onSave">save to backend</button>
+              <button class="btn" @click="onSave">Angebot erstellen</button>
             </div>
           </div>
         </template>

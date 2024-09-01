@@ -1,5 +1,5 @@
 <template>
-  <button class="btn" @click="onClick">prev page</button>
+  <button class="btn" @click="onClick">Zurück</button>
 </template>
 <script setup>
 import { useRouter } from "vue-router";

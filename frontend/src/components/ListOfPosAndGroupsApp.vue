@@ -1,7 +1,7 @@
 <template>
   <div class="box">
     <div class="header-box">
-      <h2 class="header-box-title">Lorem ipsum dolor</h2>
+      <h2 class="header-box-title">Pos.-matches von</h2>
       <p class="header-box-subtitle">{{ filename }}</p>
     </div>
     <div class="main-box">

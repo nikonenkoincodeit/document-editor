@@ -1,7 +1,7 @@
 <template>
   <section>
     <div class="container">
-      <h1 class="page-title">Title title title</h1>
+      <h1 class="page-title">Ausschreibungen</h1>
       <div class="gallery">
         <div
           class="card"
@@ -25,7 +25,7 @@
           :disabled="!store.idSelectedDocument"
           @click="nextPage"
         >
-          Text
+          Bearbeitung starten
         </button>
       </div>
     </div>
