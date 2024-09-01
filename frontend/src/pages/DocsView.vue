@@ -62,10 +62,14 @@ const onClick = (id) => {
   store.selectDocument(id);
 };
 
-const nextPage = () => {
-  const filename = store.selectedDocument?.filename;
-  store.setFileData(filename);
-  router.push("/pdf");
+const nextPage = async () => {
+  try {
+    const filename = store.selectedDocument?.filename;
+    await store.setFileData(filename);
+    router.push("/pdf");
+  } catch (error) {
+    isModalOpened.value = true;
+  }
 };
 </script>
 <style scoped lang="scss">
