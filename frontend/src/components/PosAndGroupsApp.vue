@@ -18,7 +18,7 @@
         :class="[getClass(group) ? 'active' : '']"
       >
         <p>Gruppe: {{ group }}</p>
-        <p class="block-list-item-text">Lorem ipsum dolor sit amet.</p>
+        <p class="block-list-item-text">geeignete Artikel anzeigen</p>
         <p>0</p>
       </li>
     </ul>

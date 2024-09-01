@@ -14,7 +14,7 @@
         <template #footer>
           <div class="page-footer">
             <PrevPage />
-            <button class="btn" @click="nextPage">Text</button>
+            <button class="btn" @click="nextPage">Zusammenfassen</button>
           </div>
         </template>
       </ListOfPosAndGroupsApp>
