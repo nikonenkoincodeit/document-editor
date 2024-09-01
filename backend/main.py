@@ -63,7 +63,8 @@ def receive_answer():
     try:
         with open(file_path, 'w') as json_file:
             json.dump(json_data, json_file, indent=4)
-        return jsonify({"message": f"File saved as {file_name}"}), 200
+            print(json_data)
+        return jsonify({"message": f"Ihr Angebot wurde erfolgreich übermittelt."}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
