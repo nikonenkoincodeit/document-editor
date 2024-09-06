@@ -34,13 +34,14 @@ def get_json_for_pdf():
 
 @app.route('/api/files', methods=['GET'])
 def get_all_files():
-    data_dir = os.path.join(os.getcwd(), '../frontend/public/pdf_files')
+    data_dir = os.path.abspath(os.path.join(os.getcwd(), '../frontend_redesigned/public/pdf_files'))
+    print(f"Accessing directory: {data_dir}")
     try:
         files = os.listdir(data_dir)
         file_objects = [{"id": idx + 1, "filename": file} for idx, file in enumerate(files)]
         return jsonify({"files": file_objects})
     except FileNotFoundError:
-        return jsonify({"error": "Directory not found"}), 404
+        return jsonify({"error": "Ordner nicht gefunden"}), 404
 
 
 @app.route('/api/upload-json', methods=['POST'])
@@ -69,4 +70,4 @@ def receive_answer():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
-    app.run(host='localhost', port=5000)
+    app.run(host='localhost', port=4999)
