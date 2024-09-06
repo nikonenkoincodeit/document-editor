@@ -4,39 +4,135 @@
       <h1 class="page-title">Ausschreibungen</h1>
 
       <div class="toggle-container">
-          <div
-              class="toggle-option"
-              :class="{ active: isActive }"
-              @click="toggle(true)"
-          >
-            <div class="svg-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="3.60156" y="4" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="8.17188" y="4" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="12.7422" y="4" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="12.7422" y="8.64453" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="8.17188" y="8.64453" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="3.60156" y="8.64453" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="3.60156" y="13.2891" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="8.17188" y="13.2891" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="12.7422" y="13.2852" width="3.65724" height="3.71416" rx="0.914311" :fill="isActive ? '#25425D' : '#E7E6E6'"/>
-              </svg>
-            </div>
-          </div>
-          <div
-              class="toggle-option"
-              :class="{ active: !isActive }"
-              @click="toggle(false)"
-          >
-            <div class="svg-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="4" y="4" width="12" height="3" rx="0.914311" :fill="!isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="4" y="9" width="12" height="3" rx="0.914311" :fill="!isActive ? '#25425D' : '#E7E6E6'"/>
-                <rect x="4" y="14" width="12" height="3" rx="0.914311" :fill="!isActive ? '#25425D' : '#E7E6E6'"/>
-              </svg>
-            </div>
+        <div
+          class="toggle-option"
+          :class="{ active: isActive }"
+          @click="toggle(true)"
+        >
+          <div class="svg-placeholder">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            >
+              <rect
+                x="3.60156"
+                y="4"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="8.17188"
+                y="4"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="12.7422"
+                y="4"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="12.7422"
+                y="8.64453"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="8.17188"
+                y="8.64453"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="3.60156"
+                y="8.64453"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="3.60156"
+                y="13.2891"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="8.17188"
+                y="13.2891"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="12.7422"
+                y="13.2852"
+                width="3.65724"
+                height="3.71416"
+                rx="0.914311"
+                :fill="isActive ? '#25425D' : '#E7E6E6'"
+              />
+            </svg>
           </div>
         </div>
+        <div
+          class="toggle-option"
+          :class="{ active: !isActive }"
+          @click="toggle(false)"
+        >
+          <div class="svg-placeholder">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            >
+              <rect
+                x="4"
+                y="4"
+                width="12"
+                height="3"
+                rx="0.914311"
+                :fill="!isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="4"
+                y="9"
+                width="12"
+                height="3"
+                rx="0.914311"
+                :fill="!isActive ? '#25425D' : '#E7E6E6'"
+              />
+              <rect
+                x="4"
+                y="14"
+                width="12"
+                height="3"
+                rx="0.914311"
+                :fill="!isActive ? '#25425D' : '#E7E6E6'"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
 
       <div class="gallery" :class="{ list: !isActive }">
         <div
@@ -119,12 +215,7 @@ const nextPage = async () => {
 </script>
 <style scoped lang="scss">
 @import "../assets/css/vars.scss";
-.docs-page {
-  position: relative;
-  background: url("../assets/images/bg-docs.png") no-repeat center / cover;
-  height: 100vh;
-  width: 100vw;
-}
+
 .page-title {
   display: grid;
   align-items: center;
@@ -146,7 +237,6 @@ const nextPage = async () => {
   display: grid;
   grid-template-columns: repeat(6, 175px);
   align-items: center;
-  align-content: center;
   justify-content: center;
   gap: 15px;
   overflow: auto;
@@ -181,17 +271,16 @@ const nextPage = async () => {
   gap: 15px;
   grid-template-rows: auto 50px;
   align-content: space-between;
-  transition: .2s all ease-in-out;
+  transition: 0.2s all ease-in-out;
 
   &:hover {
     padding: 9px 4px;
-    transition: .2s all ease-in-out;
+    transition: 0.2s all ease-in-out;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.13);
   }
 
   &.active {
-
     padding: 9px 4px;
 
     background: rgba(255, 255, 255, 0.2);
@@ -200,7 +289,6 @@ const nextPage = async () => {
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.3);
-
   }
 }
 
@@ -249,5 +337,4 @@ const nextPage = async () => {
   width: 30px;
   height: 30px;
 }
-
 </style>

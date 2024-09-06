@@ -3,75 +3,75 @@
 *,
 *::before,
 *::after {
-  font-family: 'Lexend', sans-serif;
+  font-family: "Lexend", sans-serif;
   box-sizing: border-box;
   margin: 0;
   font-weight: normal;
 }
 
 .pdf-app #toolbarContainer {
-  height: 42px!important;
+  height: 42px !important;
   padding: 5px;
-  border-top-left-radius: 9px!important;
-  border-top-right-radius: 9px!important;
+  border-top-left-radius: 9px !important;
+  border-top-right-radius: 9px !important;
 }
 .pdf-app .pdfViewer .page {
-  background-clip: unset!important;
-  -o-border-image: unset!important;
-  border-image: unset!important;
-  border: none!important;
+  background-clip: unset !important;
+  -o-border-image: unset !important;
+  border-image: unset !important;
+  border: none !important;
 }
 
 #app,
 .page {
-min-height: 100vh;
-height: 100%;
+  min-height: 100vh;
+  height: 100%;
 }
 
 body {
-font-family: 'Lexend', sans-serif;
-background: $body-color;
+  font-family: "Lexend", sans-serif;
+  background: $body-color;
 }
 
-html, body {
-overscroll-behavior: none;
+html,
+body {
+  overscroll-behavior: none;
 }
 
 .container {
-width: 100%;
-padding: 0 15px;
-max-width: 1600px;
-margin: auto;
+  width: 100%;
+  padding: 0 15px;
+  max-width: 1600px;
+  margin: auto;
 }
 
-.wrapper {
-opacity: 0;
-pointer-events: none;
-width: 100vw;
-height: 100vh;
-background: rgba(0, 0, 0, 0.7);
+// .wrapper {
+//   opacity: 0;
+//   pointer-events: none;
+//   width: 100vw;
+//   height: 100vh;
+//   background: rgba(0, 0, 0, 0.7);
 
-position: absolute;
-left: 50%;
-top: 50%;
-transform: translate(-50%, -50%);
+//   position: absolute;
+//   left: 50%;
+//   top: 50%;
+//   transform: translate(-50%, -50%);
 
-
-display: flex;
-justify-content: center;
-align-items: center;
-transition: opacity 0.5s ease-in-out;
-&.open {
-opacity: 1;
-pointer-events: all;
-}
-}
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   transition: opacity 0.5s ease-in-out;
+//   &.open {
+//     opacity: 1;
+//     pointer-events: all;
+//   }
+// }
 
 .btn {
-color: #fff;
-padding: 10px 20px;
-background: #963a2f;
-border-radius: 10px;
+  color: #fff;
+  padding: 10px 20px;
+  background: #963a2f;
+  border-radius: 10px;
   cursor: pointer;
   font-style: normal;
   font-weight: 600;
@@ -80,27 +80,34 @@ border-radius: 10px;
   border: none;
   max-width: 250px;
   width: 100%;
-&:hover {
-  background: #77260a;
-transition: .3s all ease-in-out;
-}
-&:disabled {
-background: #963a2f;
-pointer-events: all;
-cursor: not-allowed;
-transition: .3s all ease-in-out;
-}
+  &:hover {
+    background: #77260a;
+    transition: 0.3s all ease-in-out;
+  }
+  &:disabled {
+    background: #963a2f;
+    pointer-events: all;
+    cursor: not-allowed;
+    transition: 0.3s all ease-in-out;
+  }
 }
 
 .page-footer {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
 }
 
 .box {
-display: flex;
-flex-direction: column;
-max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+}
+
+.docs-page {
+  position: relative;
+  background: url("../images/bg-docs.png") no-repeat center / cover;
+  height: 100vh;
+  width: 100vw;
 }

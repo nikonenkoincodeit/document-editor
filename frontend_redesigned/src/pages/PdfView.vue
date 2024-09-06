@@ -1,5 +1,5 @@
 <template>
-  <section class="page-pdf">
+  <section class="page-pdf docs-page">
     <div class="container">
       <PdfApp :pdf="filename" v-show="filename" />
       <ListOfPosAndGroupsApp :filename="filename" @callback="nextPage">
@@ -42,12 +42,6 @@ const nextPage = () => {
 };
 </script>
 <style scoped lang="scss">
-.page-pdf {
-  position: relative;
-  background: url("../assets/images/bg-pdf.png") no-repeat center / cover;
-  height: 100vh;
-  width: 100vw;
-}
 .container {
   height: 100vh;
   display: grid;

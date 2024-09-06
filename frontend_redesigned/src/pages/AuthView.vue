@@ -1,7 +1,9 @@
 <template>
-  <div class="page">
-    <LoaderApp :isLoader="isLoader" />
-    <FormApp @goToNextPage="goToNextPage" />
+  <div>
+    <div class="page docs-page">
+      <LoaderApp :isLoader="isLoader" />
+      <FormApp @goToNextPage="goToNextPage" @openModal="openModal" />
+    </div>
     <ModalApp
       :isOpen="isModalOpened"
       @modal-close="closeModal"
@@ -34,6 +36,10 @@ const closeModal = () => {
   isModalOpened.value = false;
 };
 
+const openModal = () => {
+  isModalOpened.value = true;
+};
+
 const addLoader = () => {
   isLoader.value = true;
   return new Promise((res) => {
@@ -51,6 +57,7 @@ const goToNextPage = async () => {
     router.push("/docs");
   } catch (e) {
     isModalOpened.value = true;
+    console.log("isModalOpened ", isModalOpened.value);
   }
 };
 </script>
@@ -59,11 +66,6 @@ const goToNextPage = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  position: relative;
-  background: url("../assets/images/bg.jpg") no-repeat center / cover;
-  height: 100vh;
-  width: 100vw;
 }
 .modal-error-text {
   color: red;

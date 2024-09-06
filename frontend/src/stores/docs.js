@@ -46,7 +46,7 @@ export const useDocsStore = defineStore("docs", () => {
         };
       });
 
-      items[id].Similarity = {
+      items[id].Ähnlichkeit = {
         top: "",
         bottom: data.Ähnlichkeit[id] * 100,
       };
@@ -54,7 +54,7 @@ export const useDocsStore = defineStore("docs", () => {
       items[id].Artikel = { top: id, bottom: "" };
     }
 
-    return { head: ["Artikel", ...keys, "Similarity"], body: items };
+    return { head: ["Artikel", ...keys, "Ähnlichkeit"], body: items };
   });
 
   const filterEditedGroups = computed(() => {

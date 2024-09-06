@@ -1,10 +1,7 @@
 <template>
-  <div class="wrapper" :class="{ open: isOpen }">
+  <div class="modal-w" :class="{ open: isOpen }">
     <div class="modal-wrapper">
       <div class="modal-container" ref="target">
-        <div class="modal-close" @click.stop="emit('modal-close')">
-          &#10006;
-        </div>
         <div class="modal-header">
           <slot name="header"> </slot>
         </div>
@@ -12,7 +9,11 @@
           <slot name="content"> </slot>
         </div>
         <div class="modal-footer">
-          <slot name="footer"> </slot>
+          <slot name="footer">
+            <button @click.stop="emit('modal-close')" class="btn mt-3">
+              Schließen
+            </button>
+          </slot>
         </div>
       </div>
     </div>
@@ -35,9 +36,25 @@ onClickOutside(target, () => emit("modal-close"));
 
 
 
-<style scoped>
-.wrapper {
+<style scoped lang="scss">
+.modal-w {
   z-index: 9;
+  position: fixed;
+  background: rgba(0, 0, 0, 0.7);
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
 }
 .modal-container {
   display: grid;
@@ -65,5 +82,8 @@ onClickOutside(target, () => emit("modal-close"));
   align-items: center;
   justify-content: center;
   line-height: 100%;
+}
+.mt-3 {
+  margin-top: 16px;
 }
 </style>

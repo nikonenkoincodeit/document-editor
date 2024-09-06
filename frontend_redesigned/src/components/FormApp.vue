@@ -27,15 +27,6 @@
 
       <button type="submit" class="btn">Weiter</button>
     </form>
-    <ModalApp
-      :isOpen="isModalOpened"
-      @modal-close="closeModal"
-      name="first-modal"
-    >
-      <template #content
-        ><h2 class="modal-title">{{ modalText }}</h2></template
-      >
-    </ModalApp>
   </div>
 </template>
   
@@ -45,19 +36,11 @@ import ModalApp from "../components/ModalApp.vue";
 import { useAuthStore } from "../stores/auth";
 import { TEXT_INCORRECT_DATA_WATER } from "../constants";
 
-const emit = defineEmits(["goToNextPage"]);
+const emit = defineEmits(["goToNextPage", "openModal"]);
 
 const store = useAuthStore();
 
-const isModalOpened = ref(false);
 const modalText = ref("");
-
-const openModal = () => {
-  isModalOpened.value = true;
-};
-const closeModal = () => {
-  isModalOpened.value = false;
-};
 
 const password = ref("");
 const login = ref("");
@@ -74,7 +57,7 @@ const handleSubmit = () => {
   if (store.isLogin) return emit("goToNextPage");
 
   modalText.value = TEXT_INCORRECT_DATA_WATER;
-  isModalOpened.value = !store.isLogin;
+  emit("openModal");
   clearForm();
 };
 
@@ -92,7 +75,6 @@ onUnmounted(() => clearForm());
   height: 350px;
   width: 90%;
   margin: 0 auto;
-
 
   overflow: hidden;
   background: rgba(255, 255, 255, 0.2);
@@ -136,23 +118,9 @@ onUnmounted(() => clearForm());
 
 .btn {
   display: block;
-  margin: 0 auto;
-
-  padding: 15px 0;
-  cursor: pointer;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 19px;
-  text-align: center;
-  color: #fff;
-  background: #f1bf3c;
-  border-radius: 10px;
-  border: none;
-  max-width: 280px;
-  width: 100%;
-
-  transition: .3s all ease-in-out;
+  margin: auto;
 }
+
 .modal-title {
   font-size: 20px;
   font-weight: 700;

@@ -1,9 +1,8 @@
 <template>
-  <section class="page-table_view">
+  <section class="page-table_view docs-page">
     <div class="container">
       <PdfApp :pdf="filename" />
       <div class="right-col box">
-
         <div class="box-main">
           <div class="box-header">
             <p class="box-header-title">Pos. {{ positionData?.position }}</p>
@@ -13,16 +12,18 @@
           </div>
           <div class="box-table">
             <TableApp
-                :tableData="tableData"
-                :edited="edited"
-                @updateValue="updateValue"
+              :tableData="tableData"
+              :edited="edited"
+              @updateValue="updateValue"
             />
           </div>
         </div>
 
         <div class="page-footer">
           <PrevPage />
-          <button class="btn" @click="saveDataLocally">Auswahl übernehmen</button>
+          <button class="btn" @click="saveDataLocally">
+            Auswahl übernehmen
+          </button>
         </div>
       </div>
     </div>
@@ -60,12 +61,6 @@ const saveDataLocally = () => {
 </script>
   <style scoped lang="scss">
 @import "../assets/css/vars.scss";
-.page-table_view {
-  position: relative;
-  background: url("../assets/images/bg-table_view.png") no-repeat center / cover;
-  height: 100vh;
-  width: 100vw;
-}
 .container {
   height: 100vh;
   display: grid;

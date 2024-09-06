@@ -6,7 +6,7 @@
       </tr>
     </thead>
     <tbody class="tbody">
-      <template v-for="[id, value] in sortBySimilarityBottom" :key="id">
+      <template v-for="[id, value] in sortByÄhnlichkeitBottom" :key="id">
         <tr
           @click="onClick(value.Artikel.top)"
           :class="[edited[value.Artikel.top] ? 'active' : '']"
@@ -21,7 +21,7 @@
         >
           <td v-for="key of tableData?.head" :key="key">
             {{
-              key === "Similarity"
+              key === "Ähnlichkeit"
                 ? value[key]?.bottom + "%"
                 : value[key]?.bottom
             }}
@@ -50,10 +50,10 @@ const onClick = (id) => {
   emit("updateValue", id);
 };
 
-const sortBySimilarityBottom = computed(() => {
+const sortByÄhnlichkeitBottom = computed(() => {
   const entries = Object.entries(props.tableData?.body);
   const result = entries.toSorted(
-    (a, b) => b[1].Similarity.bottom - a[1].Similarity.bottom
+    (a, b) => b[1].Ähnlichkeit.bottom - a[1].Ähnlichkeit.bottom
   );
 
   return result;
@@ -91,7 +91,7 @@ table {
 }
 
 .tbody tr:hover {
-  background: #eaba90!important;
+  background: #eaba90 !important;
 }
 
 .tbody tr:last-of-type {
@@ -114,7 +114,7 @@ tr:nth-child(odd) {
 }
 
 tr.active {
-  background: #e3ab7b!important;
+  background: #e3ab7b !important;
 }
 
 th {

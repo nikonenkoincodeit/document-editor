@@ -1,5 +1,5 @@
 <template>
-  <section class="page-data_update_view">
+  <section class="page-data_update_view docs-page">
     <div class="container">
       <PdfApp :pdf="filename" v-show="filename" />
       <ListOfPosAndGroupsApp :filename="filename">
@@ -89,12 +89,6 @@ const removeArticle = () => {
 };
 </script>
 <style scoped lang="scss">
-.page-data_update_view {
-  position: relative;
-  background: url("../assets/images/bg-data_update_view.png") no-repeat center / cover;
-  height: 100vh;
-  width: 100vw;
-}
 .container {
   height: 100vh;
   display: grid;
