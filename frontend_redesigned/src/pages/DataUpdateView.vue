@@ -19,7 +19,7 @@
               Auswahl löschen
             </button>
             <div class="page-footer">
-              <PrevPage />
+              <PrevPage :path="{ name: 'pdf' }" />
               <button class="btn" @click="onSave">Angebot erstellen</button>
             </div>
           </div>
@@ -38,7 +38,7 @@
   </section>
 </template>
   <script setup>
-import { computed, toRefs, ref } from "vue";
+import { computed, toRefs, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useDocsStore } from "../stores/docs";
 import ListOfPosAndGroupsApp from "../components/ListOfPosAndGroupsApp.vue";
@@ -75,9 +75,8 @@ const onSave = async () => {
   try {
     const { message } = await updateFileData(filename.value, store.docData);
     modalText.value = message;
-    setTimeout(() => router.push("/docs"), 3000);
   } catch (e) {
-    modalText.value = "Request error";
+    modalText.value = e.message;
   } finally {
     isModalOpened.value = true;
   }
@@ -87,6 +86,13 @@ const removeArticle = () => {
   if (!articles.value.length) return;
   store.deleteArticleData(articles.value);
 };
+
+watch(
+  () => isModalOpened.value,
+  (val) => {
+    if (!val) setTimeout(() => router.push("/docs"), 1000);
+  }
+);
 </script>
 <style scoped lang="scss">
 .container {

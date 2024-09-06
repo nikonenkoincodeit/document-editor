@@ -2,7 +2,7 @@
   <vue-pdf-app
     class="vue-pdf"
     :page-number="1"
-    :pdf="`../../public/pdf_files/${pdf}`"
+    :pdf="`/pdf_files/${pdf}`"
     :config="config"
   >
   </vue-pdf-app>
@@ -27,29 +27,6 @@ const config = ref({
     toolbarViewerMiddle: false,
   },
 });
-//@pages-rendered="pagesRendered"
-// const pagesRendered = (pdfApp) => {
-//   //PDFFindBar
-//   console.log("pdfApp ", pdfApp);
-// pdfApp.eventBus.dispatch("find", {
-//   query: "30",
-// });
-
-// pdfApp.eventBus.dispatch("pagenumberchanged", {
-//   value: 2,
-// });
-
-// this.eventBus.dispatch("find", {
-//     source: this,
-//     type,
-//     query: this.findField.value,
-//     caseSensitive: this.caseSensitive.checked,
-//     entireWord: this.entireWord.checked,
-//     highlightAll: this.highlightAll.checked,
-//     findPrevious: findPrev,
-//     matchDiacritics: this.matchDiacritics.checked,
-//   });
-// };
 </script>
 <style scoped lang="scss">
 .vue-pdf {

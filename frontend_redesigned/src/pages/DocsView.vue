@@ -152,7 +152,7 @@
       </div>
 
       <div class="page-footer">
-        <PrevPage />
+        <PrevPage :path="{ name: 'auth' }" />
         <button
           class="btn hover1"
           :disabled="!store.idSelectedDocument"
@@ -168,7 +168,7 @@
       name="first-modal"
     >
       <template #content
-        ><h2 class="modal-error-text">{{ AJAX_ERROR_TEXT }}</h2></template
+        ><h2 class="modal-error-text">{{ errorText }}</h2></template
       >
     </ModalApp>
   </section>
@@ -184,6 +184,7 @@ import { AJAX_ERROR_TEXT } from "../constants";
 
 // State to track the active option
 const isActive = ref(true);
+const errorText = ref("");
 
 // Function to toggle the active state
 const toggle = (state) => {
@@ -209,6 +210,7 @@ const nextPage = async () => {
     await store.setFileData(filename);
     router.push("/pdf");
   } catch (error) {
+    errorText.value = error.message;
     isModalOpened.value = true;
   }
 };
@@ -244,7 +246,7 @@ const nextPage = async () => {
 
 .gallery.list {
   grid-template-columns: auto;
-  overflow: scroll;
+  overflow-y: auto;
 }
 
 .gallery.list .card {

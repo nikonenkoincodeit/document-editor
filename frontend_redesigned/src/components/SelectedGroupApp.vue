@@ -10,25 +10,27 @@
     </div>
     <ul class="block-list">
       <li class="block-list-item" v-for="item of values" :key="item.id">
-        <label>
-          <input
-            type="checkbox"
-            @change="onChange"
-            :value="item.id"
-            :checked="articles.includes(item.id)"
-          />
-          <span class="custom-checkbox"></span>
-        </label>
+        <div class="flex">
+          <label>
+            <input
+              type="checkbox"
+              @change="onChange"
+              :value="item.id"
+              :checked="articles.includes(item.id)"
+            />
+            <span class="custom-checkbox"></span>
+          </label>
 
-        <p>Artikel: {{ item.Artikel }}</p>
+          <p>Artikel: {{ item.Artikel }}</p>
+        </div>
         <p class="block-list-item-text">{{ item.Kurztext }}</p>
-        <p></p>
+        <p class="el"></p>
       </li>
     </ul>
   </div>
 </template>
   <script setup>
-  import {computed, onMounted, ref} from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useDocsStore } from "../stores/docs";
 import icon from "../assets/icons/arrow.svg";
@@ -50,31 +52,28 @@ const props = defineProps({
 const store = useDocsStore();
 const router = useRouter();
 
-// const selectedOptions = computed(()=> props.);
-
 const onChange = (event) => {
   const checkbox = event.target;
-  const listItem = checkbox.closest('.block-list-item');
+  const listItem = checkbox.closest(".block-list-item");
 
   if (checkbox.checked) {
-    listItem.style.backgroundColor = '#e3ab7b';
+    listItem.style.backgroundColor = "#e3ab7b";
   } else {
-    listItem.style.backgroundColor = '';
+    listItem.style.backgroundColor = "";
   }
 
   emit("updateArray", event.target.value);
-  // console.log("group ", group);
-  // store.setPosition({ group, position: props.position });
-  // router.push("/table");
 };
 
 onMounted(() => {
-  const checkboxes = document.querySelectorAll('.block-list-item input[type="checkbox"]');
+  const checkboxes = document.querySelectorAll(
+    '.block-list-item input[type="checkbox"]'
+  );
 
   checkboxes.forEach((checkbox) => {
-    const listItem = checkbox.closest('.block-list-item');
+    const listItem = checkbox.closest(".block-list-item");
     if (checkbox.checked) {
-      listItem.style.backgroundColor = '#e3ab7b';
+      listItem.style.backgroundColor = "#e3ab7b";
     }
   });
 });
@@ -101,11 +100,12 @@ onMounted(() => {
 }
 .block-list-item:hover {
   background: #b76b4f;
-  transition: .2s all ease-in-out;
+  transition: 0.2s all ease-in-out;
   border: 1px solid #b76b4f;
 }
 .block-list-item {
-  transition: .2s all ease-in-out;
+  justify-content: space-between;
+  transition: 0.2s all ease-in-out;
   margin-bottom: 3px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -147,5 +147,13 @@ input[type="checkbox"]:checked + .custom-checkbox::after {
 
 .custom-checkbox:hover {
   background-color: #f0f0f0;
+}
+.flex {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}
+.el {
+  width: 120px;
 }
 </style>

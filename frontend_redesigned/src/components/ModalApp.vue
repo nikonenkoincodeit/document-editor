@@ -37,30 +37,11 @@ onClickOutside(target, () => emit("modal-close"));
 
 
 <style scoped lang="scss">
-.modal-w {
-  z-index: 9;
-  position: fixed;
-  background: rgba(0, 0, 0, 0.7);
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out;
-  pointer-events: none;
-  &.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-}
 .modal-container {
   display: grid;
   align-items: center;
-  width: 350px;
-  min-height: 100px;
+  width: 450px;
+  min-height: 200px;
   padding: 20px 30px;
   text-align: center;
   background-color: #fff;

@@ -13,7 +13,7 @@
         </template>
         <template #footer>
           <div class="page-footer">
-            <PrevPage />
+            <PrevPage :path="{ name: 'docs' }" />
             <button class="btn" @click="nextPage">Zusammenfassen</button>
           </div>
         </template>

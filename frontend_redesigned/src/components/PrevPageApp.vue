@@ -6,8 +6,12 @@ import { useRouter } from "vue-router";
 
 const router = useRouter();
 
+const props = defineProps({
+  path: Object,
+});
+
 const onClick = () => {
-  router.go(-1);
+  router.push(props.path);
 };
 </script>
 <style scoped lang="scss">
@@ -26,7 +30,7 @@ const onClick = () => {
   max-width: 250px;
   width: 100%;
 
-  transition: .3s all ease-in-out;
+  transition: 0.3s all ease-in-out;
 }
 .btn:hover {
   background: #77260a;

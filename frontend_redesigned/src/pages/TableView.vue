@@ -20,7 +20,7 @@
         </div>
 
         <div class="page-footer">
-          <PrevPage />
+          <PrevPage :path="{ name: 'pdf' }" />
           <button class="btn" @click="saveDataLocally">
             Auswahl übernehmen
           </button>
@@ -87,8 +87,15 @@ const saveDataLocally = () => {
   border: 2px solid #fff;
   max-height: calc(100vh - 255px);
   overflow: auto;
+  scroll-snap-type: y mandatory;
+  scroll-snap-points-y: repeat(50px);
 }
 .right-col.box {
   justify-content: space-between;
+}
+</style>
+<style>
+.top {
+  scroll-snap-align: start;
 }
 </style>

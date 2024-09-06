@@ -17,11 +17,12 @@ export const getFileData = (pdf_name = "") => {
     .then((r) => r.data);
 };
 
-export const updateFileData = (pdf_name = "", data) => {
+export const updateFileData = (file_name = "", data) => {
+  file_name = file_name.split(".")[0];
   return axios
     .post("upload-json", {
       params: {
-        pdf_name,
+        file_name,
       },
       data,
     })

@@ -9,6 +9,12 @@
   font-weight: normal;
 }
 
+body .page-pdf .pdf-app #toolbarContainer {
+  background: #963a2f;
+}
+body .page-pdf .pdf-app .toolbarField {
+  background: #d58459;
+}
 .pdf-app #toolbarContainer {
   height: 42px !important;
   padding: 5px;
@@ -45,27 +51,25 @@ body {
   margin: auto;
 }
 
-// .wrapper {
-//   opacity: 0;
-//   pointer-events: none;
-//   width: 100vw;
-//   height: 100vh;
-//   background: rgba(0, 0, 0, 0.7);
-
-//   position: absolute;
-//   left: 50%;
-//   top: 50%;
-//   transform: translate(-50%, -50%);
-
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   transition: opacity 0.5s ease-in-out;
-//   &.open {
-//     opacity: 1;
-//     pointer-events: all;
-//   }
-// }
+.modal-w {
+  z-index: 10000;
+  position: fixed;
+  background: rgba(0, 0, 0, 0.7);
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+  &.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
 
 .btn {
   color: #fff;
@@ -86,6 +90,7 @@ body {
   }
   &:disabled {
     background: #963a2f;
+    opacity: 0.5;
     pointer-events: all;
     cursor: not-allowed;
     transition: 0.3s all ease-in-out;

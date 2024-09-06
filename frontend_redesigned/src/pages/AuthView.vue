@@ -10,7 +10,7 @@
       name="first-modal"
     >
       <template #content
-        ><h2 class="modal-error-text">{{ AJAX_ERROR_TEXT }}</h2></template
+        ><h2 class="modal-error-text">{{ errorText }}</h2></template
       >
     </ModalApp>
   </div>
@@ -23,9 +23,9 @@ import { useDocsStore } from "../stores/docs";
 import LoaderApp from "../components/LoaderApp.vue";
 import ModalApp from "../components/ModalApp.vue";
 import FormApp from "../components/FormApp.vue";
-import { AJAX_ERROR_TEXT } from "../constants";
 
 const isLoader = ref(false);
+const errorText = ref("");
 const isModalOpened = ref(false);
 
 const store = useAuthStore();
@@ -56,8 +56,8 @@ const goToNextPage = async () => {
     await storeDocs.getListDocs();
     router.push("/docs");
   } catch (e) {
+    errorText.value = e.message;
     isModalOpened.value = true;
-    console.log("isModalOpened ", isModalOpened.value);
   }
 };
 </script>
@@ -68,7 +68,6 @@ const goToNextPage = async () => {
   align-items: center;
 }
 .modal-error-text {
-  color: red;
   font-size: 20px;
 }
 </style>

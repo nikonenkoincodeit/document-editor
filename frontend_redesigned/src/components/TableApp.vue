@@ -1,6 +1,6 @@
 <template>
   <table>
-    <thead class="thead">
+    <thead class="thead top">
       <tr>
         <th v-for="key of tableData?.head" :key="key">{{ key }}</th>
       </tr>
@@ -9,6 +9,7 @@
       <template v-for="[id, value] in sortByÄhnlichkeitBottom" :key="id">
         <tr
           @click="onClick(value.Artikel.top)"
+          class="top"
           :class="[edited[value.Artikel.top] ? 'active' : '']"
         >
           <td v-for="key of tableData?.head" :key="key">

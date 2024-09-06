@@ -10,18 +10,21 @@
     </div>
     <ul class="block-list">
       <li class="block-list-item" v-for="item of values" :key="item.id">
-        <label>
-          <input
-            type="checkbox"
-            @change="onChange"
-            :value="item.id"
-            :checked="articles.includes(item.id)"
-          />
-          <span class="custom-checkbox"></span>
-        </label>
+        <div>
+          <
+          <label>
+            <input
+              type="checkbox"
+              @change="onChange"
+              :value="item.id"
+              :checked="articles.includes(item.id)"
+            />
+            <span class="custom-checkbox"></span>
+          </label>
 
-        <p>Artikel: {{ item.Artikel }}</p>
-        <p class="block-list-item-text">{{ item.Kurztext }}</p>
+          <p>Artikel: {{ item.Artikel }}</p>
+          <p class="block-list-item-text">{{ item.Kurztext }}</p>
+        </div>
         <p></p>
       </li>
     </ul>
@@ -50,13 +53,8 @@ const props = defineProps({
 const store = useDocsStore();
 const router = useRouter();
 
-// const selectedOptions = computed(()=> props.);
-
 const onChange = (event) => {
   emit("updateArray", event.target.value);
-  // console.log("group ", group);
-  // store.setPosition({ group, position: props.position });
-  // router.push("/table");
 };
 </script>
   <style scoped lang="scss">

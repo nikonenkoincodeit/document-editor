@@ -1,5 +1,5 @@
 <template>
-  <div class="wrapper" :class="{ open: isLoader }">
+  <div class="modal-w" :class="{ open: isLoader }">
     <span class="loader"></span>
   </div>
 </template>
@@ -12,9 +12,6 @@ defineProps({
 });
 </script>
 <style scoped lang="scss">
-.wrapper {
-  z-index: 9;
-}
 .loader {
   color: #ffffff;
   font-size: 45px;
