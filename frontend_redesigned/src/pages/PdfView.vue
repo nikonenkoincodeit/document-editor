@@ -40,6 +40,7 @@ const positions = computed(() => Object.keys(positionsMatched.value));
 const nextPage = () => {
   router.push("/update-data");
 };
+
 </script>
 <style scoped lang="scss">
 .container {

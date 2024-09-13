@@ -6,9 +6,11 @@
         <div class="box-main">
           <div class="box-header">
             <p class="box-header-title">Pos. {{ positionData?.position }}</p>
-            <p class="box-header-title">Titelzeile</p>
+            <p class="box-header-title">
+              {{ store.docData.Positions.Title[positionData?.position] }}
+            </p>
             <p class="box-header-title">Gruppe: {{ positionData?.group }}</p>
-            <p class="box-header-title">Gruppenname</p>
+            <p class="box-header-title">{{ gruppenname }}</p>
           </div>
           <div class="box-table">
             <TableApp
@@ -43,9 +45,15 @@ const router = useRouter();
 
 const filename = computed(() => store.selectedDocument?.filename);
 const positionData = computed(() => store.selectedPosition);
-const tableData = computed(() => store.tableData);
-
 const { position, group } = positionData.value;
+
+const tableData = computed(() => store.tableData);
+const gruppenname = computed(
+  () =>
+    store?.docData?.Positions_Matched[position]?.Groups_Matched[group]
+      ?.Gruppenname
+);
+
 const edited = ref({
   ...store.docData.Positions_Matched[position].Groups_Matched[group].Edited,
 });

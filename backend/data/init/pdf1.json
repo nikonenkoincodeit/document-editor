@@ -3,17 +3,17 @@
         "Page": {
             "1.1.1": 1,
             "1.1.2": 1,
-            "1.1.9": 2
+            "1.1.3": 2
         },
         "Title": {
             "1.1.1": "Gl\u00fchbirne",
             "1.1.2": "Gl\u00fchbirne blabla",
-            "1.1.9": "ich brauche das Herzst\u00fcck einer Lampe, welches lichtspendend, durchsichtig, birnenf\u00f6rmig ist und aus Glas besteht"
+            "1.1.3": "ich brauche das Herzst\u00fcck einer Lampe, welches lichtspendend, durchsichtig, birnenf\u00f6rmig ist und aus Glas besteht"
         },
         "Text": {
             "1.1.1": "gluehbirne nenndaten    leistung  15 watt   farbe  klar   sockel  e40   groesse  10 cm   form  kugel 30st",
             "1.1.2": "gluehbirne blabla nenndaten  leistung 60watt  farbe klar  sockel e27  groesse 12 cm  form kugel xyzxyz xyzxyz xyzxyz xyzxyz xyzxyz xyzxyz xyzxyz xyzxyz xyzxyz xyzxvyz xyzxyz xyzxyz 30st ",
-            "1.1.9": "ich brauche das herzstueck einer lampe welches lichtspendend durchsichtig birnenfoermig ist und aus glas besteht nenndaten  leistung 15watt  farbe klar  sockel e27  groesse 10 cm  form kugel 2st"
+            "1.1.3": "ich brauche das herzstueck einer lampe welches lichtspendend durchsichtig birnenfoermig ist und aus glas besteht nenndaten  leistung 15watt  farbe klar  sockel e27  groesse 10 cm  form kugel 2st"
         },
         "Groups": {
             "1.1.1": [

@@ -44,7 +44,7 @@ const props = defineProps({
     required: true,
   },
 });
-
+console.log(props.tableData);
 const emit = defineEmits(["updateValue"]);
 
 const onClick = (id) => {

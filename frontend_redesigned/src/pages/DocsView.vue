@@ -171,6 +171,7 @@
         ><h2 class="modal-error-text">{{ errorText }}</h2></template
       >
     </ModalApp>
+    <LoaderApp :isLoader="isLoader" />
   </section>
 </template>
 <script setup>
@@ -179,12 +180,14 @@ import { useDocsStore } from "../stores/docs";
 import { useRouter } from "vue-router";
 import PrevPage from "../components/PrevPageApp.vue";
 import ModalApp from "../components/ModalApp.vue";
+import LoaderApp from "../components/LoaderApp.vue";
 import icon from "../assets/icons/pdf-icon.svg";
 import { AJAX_ERROR_TEXT } from "../constants";
 
 // State to track the active option
 const isActive = ref(true);
 const errorText = ref("");
+const isLoader = ref(false);
 
 // Function to toggle the active state
 const toggle = (state) => {
@@ -206,12 +209,14 @@ const onClick = (id) => {
 
 const nextPage = async () => {
   try {
+    isLoader.value = true;
     const filename = store.selectedDocument?.filename;
     await store.setFileData(filename);
     router.push("/pdf");
   } catch (error) {
     errorText.value = error.message;
     isModalOpened.value = true;
+    isLoader.value = false;
   }
 };
 </script>

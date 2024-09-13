@@ -19,7 +19,7 @@
       >
         <p>Gruppe: {{ group }}</p>
         <p class="block-list-item-text">geeignete Artikel anzeigen</p>
-        <p>0</p>
+        <p>{{ value?.Groups_Matched[group].Score }}</p>
       </li>
     </ul>
   </div>
@@ -78,11 +78,11 @@ const getClass = (group) => {
 }
 .block-list-item:hover {
   background: #b76b4f;
-  transition: .2s all ease-in-out;
+  transition: 0.2s all ease-in-out;
   border: 1px solid #b76b4f;
 }
 .block-list-item {
-  transition: .2s all ease-in-out;
+  transition: 0.2s all ease-in-out;
   margin-bottom: 3px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.3);

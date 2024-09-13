@@ -17,6 +17,7 @@ export const useDocsStore = defineStore("docs", () => {
   );
 
   function updateValue(value) {
+    console.log("value ", value);
     if (value === true) return "Ja";
     if (value === false) return "Nein";
     return "NA";
@@ -42,7 +43,7 @@ export const useDocsStore = defineStore("docs", () => {
       keys.forEach((key) => {
         items[id][key] = {
           top: data[key][id],
-          bottom: updateValue(data[key][id]),
+          bottom: updateValue(data[key + "_Matched"][id]),
         };
       });
 

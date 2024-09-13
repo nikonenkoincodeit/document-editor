@@ -46,7 +46,7 @@ const addLoader = () => {
     setTimeout(() => {
       isLoader.value = false;
       res();
-    }, 3000);
+    }, 1500);
   });
 };
 
