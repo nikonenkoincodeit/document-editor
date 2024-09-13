@@ -70,9 +70,10 @@ const saveDataLocally = () => {
   <style scoped lang="scss">
 @import "../assets/css/vars.scss";
 .container {
-  height: 100vh;
+  height: 100%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  overflow: auto;
 }
 .box-header {
   margin: 15px 0;

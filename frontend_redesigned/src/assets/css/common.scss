@@ -9,9 +9,17 @@
   font-weight: normal;
 }
 
+html,
+body,
+#app {
+  min-height: 100vh;
+  height: 100%;
+}
+body .docs-page .pdf-app #toolbarContainer,
 body .page-pdf .pdf-app #toolbarContainer {
   background: #963a2f;
 }
+body .docs-page .pdf-app .toolbarField,
 body .page-pdf .pdf-app .toolbarField {
   background: #d58459;
 }
@@ -113,6 +121,7 @@ body {
 .docs-page {
   position: relative;
   background: url("../images/bg-docs.png") no-repeat center / cover;
-  height: 100vh;
+  min-height: 100vh;
+  height: 100%;
   width: 100vw;
 }
